@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Управление машинкой</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  <script src="https://cdn.socket.io/4.7.1/socket.io.min.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div class="container">
+    <h1>Управление машинкой</h1>
+    <div class="controls">
+      <label>
+        Цель X:
+        <input type="number" id="goal_x" min="0" max="39" value="0" />
+      </label>
+      <label>
+        Цель Y:
+        <input type="number" id="goal_y" min="0" max="39" value="0" />
+      </label>
+      <button onclick="setGoal()">Задать цель</button>
+      <button class="start-btn" onclick="sendCommand('start')">Старт</button>
+      <button class="pause-btn" onclick="sendCommand('pause')">Пауза</button>
+      <button onclick="resetMap()">Перегенерировать карту</button>
+    </div>
+
+    <div class="status">
+      <h2>Данные о машине</h2>
+      <p><strong>Позиция:</strong> <span id="position">-</span></p>
+      <p><strong>Цель:</strong> <span id="target">-</span></p>
+      <p><strong>Статус:</strong> <span id="status">-</span></p>
+      <p><strong>Длина пути:</strong> <span id="path_length">-</span></p>
+    </div>
+  </div>
+
+  <script>
+    const socket = io();
+
+    socket.on('connect', () => {
+      console.log('Connected to server');
+    });
+
+    socket.on('game_data', (data) => {
+      if(data.position) {
+        document.getElementById('position').textContent = data.position.join(', ');
+      }
+      if(data.goal) {
+        document.getElementById('target').textContent = data.goal.join(', ');
+      }
+
+      if(data.status) {
+        const statusElement = document.getElementById('status');
+        statusElement.textContent = data.status;
+        statusElement.classList.remove('status-path-not-found', 'status-arrived', 'status-paused');
+
+        if (data.status === 'путь не найден') {
+          statusElement.classList.add('status-path-not-found');
+        } else if (data.status === 'прибыла') {
+          statusElement.classList.add('status-arrived');
+        } else if (data.status === 'пауза') {
+          statusElement.classList.add('status-paused');
+        }
+      }
+
+      if(data.path_length !== undefined) {
+        document.getElementById('path_length').textContent = data.path_length;
+      }
+    });
+
+    async function setGoal() {
+      const x = parseInt(document.getElementById('goal_x').value);
+      const y = parseInt(document.getElementById('goal_y').value);
+      if(x < 0 || y < 0 || x > 39 || y > 39) {
+        alert('Координаты должны быть в диапазоне 0–39');
+        return;
+      }
+      await fetch('/set_goal', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({x, y})
+      });
+    }
+
+    async function resetMap() {
+      await fetch('/reset_map', {method: 'POST'});
+    }
+
+    async function sendCommand(cmd) {
+      await fetch('/control', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({command: cmd})
+      });
+  }
+
+  </script>
+</body>
+</html>

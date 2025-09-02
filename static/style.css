@@ -1,0 +1,108 @@
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f5f5f5;
+  margin: 0;
+  padding: 20px;
+  color: #333;
+}
+
+.container {
+  max-width: 460px;
+  margin: 0 auto;
+  background: #fff;
+  padding: 25px 30px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.controls label {
+  display: inline-block;
+  margin-right: 10px;
+  font-weight: bold;
+}
+
+.controls input[type="number"] {
+  width: 50px;
+  padding: 5px 8px;
+  margin-left: 5px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.controls button {
+  margin: 15px 8px 10px 0;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.25s ease;
+}
+
+.start-btn {
+  background-color: #4CAF50;
+  color: white;
+}
+
+.start-btn:hover {
+  background-color: #45a049;
+}
+
+.pause-btn {
+  background-color: #d9534f;
+  color: white;
+}
+
+.pause-btn:hover {
+  background-color: #c9302c;
+}
+
+.controls button:not(.start-btn):not(.pause-btn) {
+  background-color: #007bff;
+  color: white;
+}
+
+.controls button:not(.start-btn):not(.pause-btn):hover {
+  background-color: #0056b3;
+}
+
+.status h2 {
+  margin-top: 20px;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 8px;
+}
+
+.status p {
+  font-size: 15px;
+  margin: 8px 0;
+}
+
+/* Стили для разных статусов */
+.status .status-path-not-found {
+  color: #721c24; /* Темно-красный цвет текста */
+  background-color: #f8d7da; /* Светло-красный фон */
+  padding: 3px 5px;
+  border-radius: 4px;
+  display: inline-block; /* Чтобы фон не занимал всю строку */
+}
+
+.status .status-arrived {
+  color: #155724; /* Темно-зеленый цвет текста */
+  background-color: #d4edda; /* Светло-зеленый фон */
+  padding: 3px 5px;
+  border-radius: 4px;
+  display: inline-block;
+}
+
+.status .status-paused {
+  color: #856404; /* Темно-желтый/оранжевый цвет текста */
+  background-color: #fff3cd; /* Светло-желтый фон */
+  padding: 3px 5px;
+  border-radius: 4px;
+  display: inline-block;
+}
